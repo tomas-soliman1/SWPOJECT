@@ -1,0 +1,63 @@
+:root{--bg:#eef2f1;--card:#fff;--ink:#101828;--mut:#5b6672;--teal:#0e7c7b;--sun:#ffc145;--red:#d64045;--line:#d5dddb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1413;--card:#15201f;--ink:#eef4f3;--mut:#9db0ad;--line:#27403d}}
+:root[data-theme="dark"]{--bg:#0c1413;--card:#15201f;--ink:#eef4f3;--mut:#9db0ad;--line:#27403d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,Segoe UI,sans-serif;line-height:1.5}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px}
+header h1{margin:0;font-size:1.4rem;font-weight:800;flex:1;letter-spacing:-.02em}
+header .who{font-size:.9rem;opacity:.9}
+.btn{border:0;border-radius:8px;padding:10px 18px;font-weight:600;background:var(--sun);color:#101828}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.full{width:100%}
+.cartbtn{position:relative}
+.cartbtn b{background:var(--ink);color:#fff;border-radius:99px;padding:0 7px;margin-left:6px;font-size:.8rem}
+main{max-width:1000px;margin:0 auto;padding:20px}
+/* auth */
+.auth{max-width:400px;margin:6vh auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+.auth h2{margin:0 0 4px;font-size:1.8rem;font-weight:800}
+.auth p{color:var(--mut);margin:0 0 18px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.9rem}
+input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.err{color:var(--red);min-height:1.4em;margin:10px 0 0;font-size:.9rem}
+.link{background:none;border:0;color:var(--teal);font-weight:600;padding:0;text-decoration:underline}
+.sw{margin-top:14px;text-align:center;color:var(--mut)}
+/* home */
+.hero{background:var(--ink);color:#fff;border-radius:14px;padding:36px 28px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h2{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.hero p{margin:10px 0 0;color:#c4d2d0;max-width:36ch}
+.hero .big{font-size:5rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:130px;display:grid;place-items:center;font-size:3.6rem}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:1.05rem}
+.card small{color:var(--mut)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:800;font-size:1.1rem}
+/* drawer & views */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.panel h2{margin-top:0}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .e{font-size:2rem}
+.line .n{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 0;text-align:left}
+td:last-child,th:last-child{text-align:right}
+.tot td{border-top:2px solid var(--ink);font-weight:800;font-size:1.15rem}
+.rcpt{max-width:480px;margin:0 auto;border:2px dashed var(--ink)}
+.ok{font-size:3rem;text-align:center}
+.tc{text-align:center}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.wrap{overflow-x:auto}
+@media (prefers-reduced-motion:no-preference){.hero .big{animation:b 2.4s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(-8px) rotate(6deg)}}}
